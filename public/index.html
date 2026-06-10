@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园闲置交易平台</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="css/style.css?v=2.0">
+    <!-- 微信支付 JS-SDK -->
+    <script src="https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxjsclient.min.js"></script>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="/" class="nav-logo" onclick="return navigate('home')">
+                    <span class="logo-icon">🎓</span>
+                    <span class="logo-text">校园闲置</span>
+                </a>
+                
+                <button class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="/" class="nav-item" data-page="home" onclick="return navigate('home')">🏠 首页</a>
+                    <a href="/products" class="nav-item" data-page="products" onclick="return navigate('products')">📦 商品</a>
+                    <a href="/publish" class="nav-item" data-page="publish" onclick="return navigate('publish')">📤 发布</a>
+                    <a href="/chat" class="nav-item" data-page="chat" onclick="return navigate('chat')">
+                        💬 消息 <span class="badge" id="chatBadge" style="display:none">0</span>
+                    </a>
+                    <a href="/orders" class="nav-item" data-page="orders" onclick="return navigate('orders')">📋 订单</a>
+                    <div class="nav-user" id="navUser">
+                        <div class="user-menu-trigger" id="userMenuTrigger">
+                            <span id="userAvatarSmall" class="user-avatar-sm">👤</span>
+                            <span id="navUsername" class="nav-username">未登录</span>
+                            <span class="dropdown-arrow">▾</span>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="/profile" onclick="return navigate('profile')">👤 个人中心</a>
+                            <a href="/favorites" onclick="return navigate('favorites')">❤️ 我的收藏</a>
+                            <a href="#" onclick="return handleLogout()">🚪 退出登录</a>
+                        </div>
+                    </div>
+                    <a href="/login" class="nav-item nav-login-btn" data-page="login" onclick="return navigate('login')" id="loginBtn">登录</a>
+                    <a href="/register" class="nav-item nav-register-btn" data-page="register" onclick="return navigate('register')" id="registerBtn">注册</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main id="mainContent" class="main-content">
+        <!-- 页面由 JS 动态渲染 -->
+    </main>
+
+    <!-- 全局浮动按钮 -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 校园闲置交易平台 - 专注于校园二手交易</p>
+            <p class="footer-links">
+                <a href="#" onclick="return navigate('home')">首页</a>
+                <span class="sep">|</span>
+                <a href="#" onclick="return showHelp()">帮助中心</a>
+                <span class="sep">|</span>
+                <a href="#" onclick="return showAbout()">关于我们</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast 通知 -->
+    <div id="toast" class="toast"></div>
+
+    <!-- 加载动画 -->
+    <div id="loading" class="loading-overlay" style="display:none">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- 主应用脚本 -->
+    <script src="js/app.js?v=4.0"></script>
+</body>
+</html>
